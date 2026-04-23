@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | La Maison London</title>
+  <link rel="icon" href="https://placehold.co/32x32/C8A96A/0B0B0B?text=LM" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg site-navbar fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand nav-brand" href="index.html">
+        La Maison <span class="brand-accent">London</span>
+      </a>
+      <button class="navbar-toggler custom-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link btn-nav-reserve" href="contact.html">Reserve a Table</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <header class="page-hero" role="banner">
+      <div class="page-hero-overlay" aria-hidden="true"></div>
+      <div class="container text-center page-hero-content">
+        <p class="section-eyebrow">La Maison London</p>
+        <h1 class="page-hero-title">Our Menu</h1>
+        <p class="page-hero-sub">Click a category below to reveal the dishes</p>
+      </div>
+    </header>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section class="menu-section section-pad" aria-labelledby="menu-heading">
+      <div class="container">
+
+        <h2 class="visually-hidden" id="menu-heading">Menu Categories</h2>
+
+        <!-- Category Toggle Buttons -->
+        <div class="menu-btn-group text-center mb-5" role="group" aria-label="Menu category selector">
+          <button class="btn btn-menu-toggle" data-target="#starters" aria-expanded="false" aria-controls="starters">
+            <i class="bi bi-egg-fried" aria-hidden="true"></i> Starters
+          </button>
+          <button class="btn btn-menu-toggle" data-target="#mainCourse" aria-expanded="false" aria-controls="mainCourse">
+            <i class="bi bi-bowl-hot" aria-hidden="true"></i> Main Course
+          </button>
+          <button class="btn btn-menu-toggle" data-target="#drinks" aria-expanded="false" aria-controls="drinks">
+            <i class="bi bi-cup-straw" aria-hidden="true"></i> Drinks
+          </button>
+        </div>
+
+        <!-- ---- STARTERS ---- -->
+        <div id="starters" class="menu-category" aria-hidden="true" style="display:none;">
+          <h2 class="category-title text-center mb-4">Starters</h2>
+          <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Seared king scallops" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Seared King Scallops</h4>
+                  <p class="dish-desc">Cauliflower purée, crispy pancetta, lemon beurre blanc and micro herbs.</p>
+                  <span class="dish-price">£18</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="Duck liver parfait" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Duck Liver Parfait</h4>
+                  <p class="dish-desc">Smooth duck liver parfait with brioche toast, fig chutney and cornichons.</p>
+                  <span class="dish-price">£14</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Burrata with heritage tomatoes" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Burrata &amp; Heritage Tomato</h4>
+                  <p class="dish-desc">Creamy burrata, heritage tomatoes, basil oil and aged balsamic glaze.</p>
+                  <span class="dish-price">£13</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Wild mushroom velouté" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Wild Mushroom Velouté</h4>
+                  <p class="dish-desc">Silky mushroom soup, truffle oil, crème fraîche and a parmesan crisp.</p>
+                  <span class="dish-price">£11</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Scottish smoked salmon" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Scottish Smoked Salmon</h4>
+                  <p class="dish-desc">Hand-sliced Scottish salmon, capers, shallots, dill crème fraîche and rye bread.</p>
+                  <span class="dish-price">£16</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="Prawn and avocado cocktail" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Prawn &amp; Avocado Cocktail</h4>
+                  <p class="dish-desc">Atlantic prawns, avocado, Marie Rose sauce and shaved cucumber.</p>
+                  <span class="dish-price">£15</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ---- MAIN COURSE ---- -->
+        <div id="mainCourse" class="menu-category" aria-hidden="true" style="display:none;">
+          <h2 class="category-title text-center mb-4">Main Course</h2>
+          <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Dry-aged fillet steak" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Dry-Aged Fillet Steak</h4>
+                  <p class="dish-desc">28-day aged British beef, truffle butter, pommes dauphine and red wine jus.</p>
+                  <span class="dish-price">£48</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Pan-roasted lamb rump" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Pan-Roasted Lamb Rump</h4>
+                  <p class="dish-desc">Welsh lamb, dauphinoise potatoes, roasted root vegetables and rosemary jus.</p>
+                  <span class="dish-price">£38</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="Cornish sea bass fillet" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Cornish Sea Bass</h4>
+                  <p class="dish-desc">Seared sea bass, saffron risotto, samphire and a shellfish bisque.</p>
+                  <span class="dish-price">£36</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Roasted duck breast" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Roasted Duck Breast</h4>
+                  <p class="dish-desc">Gressingham duck, cherry and port reduction, celeriac purée and kale.</p>
+                  <span class="dish-price">£34</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Wild mushroom and truffle risotto" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Truffle &amp; Wild Mushroom Risotto</h4>
+                  <p class="dish-desc">Arborio rice, mixed wild mushrooms, aged parmesan and black truffle oil.</p>
+                  <span class="dish-price">£26</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="Roast half chicken" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Roast Corn-Fed Chicken</h4>
+                  <p class="dish-desc">Free-range chicken, heritage carrots, fondant potato and a tarragon cream.</p>
+                  <span class="dish-price">£29</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ---- DRINKS ---- -->
+        <div id="drinks" class="menu-category" aria-hidden="true" style="display:none;">
+          <h2 class="category-title text-center mb-4">Drinks</h2>
+          <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Champagne" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Taittinger Brut NV</h4>
+                  <p class="dish-desc">A crisp and elegant champagne — the perfect aperitif for any occasion.</p>
+                  <span class="dish-price">£18 / glass</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Red wine" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Château Maris Rouge</h4>
+                  <p class="dish-desc">Organic Languedoc red with notes of dark fruit, herbs and a long finish.</p>
+                  <span class="dish-price">£14 / glass</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="White wine" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Sancerre Blanc</h4>
+                  <p class="dish-desc">Classic Loire Valley Sauvignon Blanc — mineral, bright and refreshing.</p>
+                  <span class="dish-price">£16 / glass</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=75"
+                       alt="Signature cocktail" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">La Maison Signature</h4>
+                  <p class="dish-desc">Hendrick's gin, elderflower, cucumber and a twist of lemon. Our house cocktail.</p>
+                  <span class="dish-price">£14</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=75"
+                       alt="Pressed juices" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Pressed Juices</h4>
+                  <p class="dish-desc">Daily-pressed seasonal blends — ask your server for today's selection.</p>
+                  <span class="dish-price">£6</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=75"
+                       alt="Single origin espresso" class="dish-img" />
+                </div>
+                <div class="dish-body">
+                  <h4 class="dish-name">Single-Origin Espresso</h4>
+                  <p class="dish-desc">Rich, bold espresso from a Rwandan single-estate roast. The perfect finale.</p>
+                  <span class="dish-price">£4</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-md-4">
+          <p class="footer-brand">La Maison London</p>
+          <p class="footer-text">Fine dining at the heart of Regent Street since 1994.</p>
+        </div>
+        <div class="col-md-4 text-md-center">
+          <p class="footer-label">Contact Us</p>
+          <address class="footer-text">
+            45 Regent Street, London, W1B 5RA<br />
+            <a href="tel:+442079460958">+44 20 7946 0958</a><br />
+            <a href="mailto:reservations@lamaisonlondon.co.uk">reservations@lamaisonlondon.co.uk</a>
+          </address>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p class="footer-label">Navigate</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Reserve</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <p class="footer-copy text-center">&copy; 2026 La Maison London. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

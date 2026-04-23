@@ -1,0 +1,248 @@
+
+
+var nameRegex  = /^[A-Za-z ]+$/;             
+var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+var phoneRegex = /^[\d]{10,11}$/;           
+
+
+/* ---- Helper: mark a field as invalid ---- */
+function showError(inputId, errorId, message) {
+  $("#" + inputId).removeClass("is-valid").addClass("is-invalid");
+  $("#" + errorId).text(message);
+}
+
+/* ---- Helper: mark a field as valid ---- */
+function clearError(inputId, errorId) {
+  $("#" + inputId).removeClass("is-invalid").addClass("is-valid");
+  $("#" + errorId).text("");
+}
+
+
+/* ---- Validate all booking form fields ---- */
+function validateBookingForm() {
+  var valid = true;
+
+  // --- Full Name ---
+  var name = $("#fullName").val().trim();
+  if (name === "") {
+    showError("fullName", "nameError", "Full name is required.");
+    valid = false;
+  } else if (!nameRegex.test(name)) {
+    showError("fullName", "nameError", "Name must contain letters only (no numbers or symbols).");
+    valid = false;
+  } else {
+    clearError("fullName", "nameError");
+  }
+
+  // --- Email ---
+  var email = $("#email").val().trim();
+  if (email === "") {
+    showError("email", "emailError", "Email address is required.");
+    valid = false;
+  } else if (!emailRegex.test(email)) {
+    showError("email", "emailError", "Please enter a valid email address.");
+    valid = false;
+  } else {
+    clearError("email", "emailError");
+  }
+
+  // --- Phone ---
+  var phone = $("#phone").val().trim();
+  if (phone === "") {
+    showError("phone", "phoneError", "Phone number is required.");
+    valid = false;
+  } else if (!phoneRegex.test(phone)) {
+    showError("phone", "phoneError", "Please enter a valid UK phone number (10–11 digits).");
+    valid = false;
+  } else {
+    clearError("phone", "phoneError");
+  }
+
+  // --- Date ---
+  var date = $("#bookingDate").val();
+  if (date === "") {
+    showError("bookingDate", "dateError", "Please select a reservation date.");
+    valid = false;
+  } else {
+    
+    var today  = new Date();
+    today.setHours(0, 0, 0, 0);
+    var chosen = new Date(date);
+    if (chosen < today) {
+      showError("bookingDate", "dateError", "Reservation date cannot be in the past.");
+      valid = false;
+    } else {
+      clearError("bookingDate", "dateError");
+    }
+  }
+
+  // --- Guests ---
+  var guests = $("#guests").val();
+  if (!guests) {
+    showError("guests", "guestsError", "Please select the number of guests.");
+    valid = false;
+  } else {
+    clearError("guests", "guestsError");
+  }
+
+  return valid;
+}
+
+
+/* ---- Save a booking object to localStorage ---- */
+function saveBooking(data) {
+  localStorage.setItem("lml_booking", JSON.stringify(data));
+}
+
+/* ---- Read the last saved booking and render it ---- */
+function showSavedBooking() {
+  var raw = localStorage.getItem("lml_booking");
+  if (!raw) { return; }
+
+  var booking = JSON.parse(raw);
+  var $list   = $("#savedBookingList");
+  $list.empty();
+
+  // Build list items from the saved object
+  var rows = [
+    { label: "Name",   value: booking.name   },
+    { label: "Email",  value: booking.email  },
+    { label: "Phone",  value: booking.phone  },
+    { label: "Date",   value: booking.date   },
+    { label: "Guests", value: booking.guests }
+  ];
+
+  for (var i = 0; i < rows.length; i++) {
+    $list.append(
+      "<li><strong>" + rows[i].label + ":</strong> " + rows[i].value + "</li>"
+    );
+  }
+
+  $("#savedBookingPanel").show();
+}
+
+
+/* ==============================================
+   jQuery: document ready
+   ============================================== */
+$(document).ready(function () {
+
+
+  /* ---- 1. HOME PAGE — Explore Menu button ---- */
+  // Fades the page out before navigating, creating a smooth transition
+  $("#exploreBtn").on("click", function (e) {
+    e.preventDefault();
+    var destination = $(this).attr("href");
+
+    $("body").fadeOut(380, function () {
+      window.location.href = destination;
+    });
+  });
+
+
+  /* ---- 2. MENU PAGE — Category toggle buttons ---- */
+  // Each button shows/hides its category using slideDown/slideUp.
+  // Opening one category collapses any other that is open.
+  $(".btn-menu-toggle").on("click", function () {
+    var targetSelector = $(this).data("target");
+    var $panel         = $(targetSelector);
+    var isOpen         = $panel.is(":visible");
+
+    // Collapse all categories and reset all button states
+    $(".menu-category").slideUp(300);
+    $(".btn-menu-toggle").removeClass("active-toggle").attr("aria-expanded", "false");
+
+    if (!isOpen) {
+      // Open the clicked one
+      $panel.slideDown(380);
+      $(this).addClass("active-toggle").attr("aria-expanded", "true");
+    }
+  });
+
+
+  /* ---- 3. ABOUT PAGE — fadeIn content on load ---- */
+  // #aboutContent is set to display:none in the HTML.
+  // jQuery reveals it with a smooth fade.
+  if ($("#aboutContent").length) {
+    $("#aboutContent").fadeIn(900);
+  }
+
+
+  /* ---- 4. CONTACT PAGE — form submission ---- */
+
+  // Show any previously saved booking when the page loads
+  showSavedBooking();
+
+  // Real-time field validation on blur (when user leaves a field)
+  $("#fullName").on("blur", function () {
+    var val = $(this).val().trim();
+    if (val === "") {
+      showError("fullName", "nameError", "Full name is required.");
+    } else if (!nameRegex.test(val)) {
+      showError("fullName", "nameError", "Name must contain letters only (no numbers or symbols).");
+    } else {
+      clearError("fullName", "nameError");
+    }
+  });
+
+  $("#email").on("blur", function () {
+    var val = $(this).val().trim();
+    if (val === "") {
+      showError("email", "emailError", "Email address is required.");
+    } else if (!emailRegex.test(val)) {
+      showError("email", "emailError", "Please enter a valid email address.");
+    } else {
+      clearError("email", "emailError");
+    }
+  });
+
+  $("#phone").on("blur", function () {
+    var val = $(this).val().trim();
+    if (val === "") {
+      showError("phone", "phoneError", "Phone number is required.");
+    } else if (!phoneRegex.test(val)) {
+      showError("phone", "phoneError", "Please enter a valid UK phone number (10–11 digits).");
+    } else {
+      clearError("phone", "phoneError");
+    }
+  });
+
+  // Form submit handler
+  $("#bookingForm").on("submit", function (e) {
+    e.preventDefault(); // always stop the default browser submit
+
+    // Run full validation — stop here if anything fails
+    if (!validateBookingForm()) {
+      return;
+    }
+
+    // Collect valid form data into an object
+    var bookingData = {
+      name:   $("#fullName").val().trim(),
+      email:  $("#email").val().trim(),
+      phone:  $("#phone").val().trim(),
+      date:   $("#bookingDate").val(),
+      guests: $("#guests").val()
+    };
+
+    // Save to localStorage
+    saveBooking(bookingData);
+
+    // Show success message with jQuery fadeIn
+    $("#successMsg").hide().fadeIn(500);
+
+    // Display the saved booking details below the form
+    showSavedBooking();
+
+    // Clear the form and any validation state classes
+    this.reset();
+    $(".form-field").removeClass("is-valid is-invalid");
+
+    // Auto-hide the success message after 6 seconds
+    setTimeout(function () {
+      $("#successMsg").fadeOut(500);
+    }, 6000);
+  });
+
+
+});
